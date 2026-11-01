@@ -751,15 +751,15 @@ if 1 " custom key mapping
     nmap <c-g> p
     xmap <c-g> p
     if has('clipboard')
-        inoremap <c-g> <c-r>*
+        inoremap <c-g> <c-r>"
         " paste as user typed
         " to ensure the command would exist in command history
         function! ZF_Setting_command_paste()
-            call feedkeys("\<c-r>*", 'nt')
+            call feedkeys("\<c-r>\"", 'nt')
             return ''
         endfunction
         cnoremap <expr> <c-g> '' . ZF_Setting_command_paste()
-        snoremap <c-g> <c-o>"_c<c-r>*
+        snoremap <c-g> <c-o>"_c<c-r>"
     else
         if !g:zf_fakevim
             inoremap <c-g> <c-r>"
@@ -771,11 +771,7 @@ if 1 " custom key mapping
             snoremap <c-g> <c-o>"_c<c-r>0
         endif
     endif
-    if has('clipboard')
-        cnoremap <s-insert> <c-r>*
-    else
-        cnoremap <s-insert> <c-r>"
-    endif
+    cnoremap <s-insert> <c-r>"
     " window and buffer management
     nnoremap B :bufdo<space>
     nnoremap zs :w<cr>
@@ -1404,11 +1400,7 @@ if 1 " common settings
         tnoremap jk <c-\><c-n>
         tnoremap <esc> <c-\><c-n>
         tnoremap <expr> <c-r> '<c-\><c-n>"' . nr2char(getchar()) . 'pi'
-        if has('clipboard')
-            tnoremap <c-g> <c-\><c-n>"*pi
-        else
-            tnoremap <c-g> <c-\><c-n>""pi
-        endif
+        tnoremap <c-g> <c-\><c-n>""pi
         if has('nvim')
             command! -nargs=0 Shell :terminal
         endif
