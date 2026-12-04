@@ -1051,7 +1051,7 @@ if 1 " common settings
     set nowritebackup
     set noswapfile
     set nowrap
-    set synmaxcol=200
+    set synmaxcol=500
     if exists('+guioptions')
         set guioptions=gtk
     endif
